@@ -1,60 +1,72 @@
 
 import React from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { FlatList, Image, StyleSheet, Text, View } from "react-native";
 
 const GroupProfile = () => {
   return (
+    // Header
     <View style={styles.container}>
       <Text style={styles.title}>Group Profile</Text>
       <Text style={styles.title2}>ootd_everyday</Text>
+      {/* Header */}
+
+          {/* Posts, Members, Admin */}
+      <View style={styles.statsContainer}>
+        <View style={styles.statBox}>
+          <Text style={styles.statNumber}>53</Text>
+          <Text style={styles.statLabel}>Posts</Text>
+        </View>
+        <View style={styles.statBox}>
+          <Text style={styles.statNumber}>12</Text>
+          <Text style={styles.statLabel}>Members</Text>
+        </View>
+        <View style={styles.statBox}>
+          <Text style={styles.statNumber}>1</Text>
+          <Text style={styles.statLabel}>Admin</Text>
+        </View>
+      </View>
+      {/* Posts, Members, Admin */}
       
-      <Text style={styles.groupName}>OOTD Everyday</Text>
-      <Text style={styles.description}>Fit check!</Text>
-      <Text style={styles.description}>You know we will hype you up.</Text>
-      
+    {/* Profile */}
+      <View>
+        <Text style={styles.groupName}>OOTD Everyday</Text>
+        <Text style={styles.description}>Fit check!</Text>
+        <Text style={styles.description}>You know we'll hype you up.</Text>
+      </View>
+    {/* Profile */}
+
+      {/* Member*/}
       <View style={styles.memberHeader}>
-        <Text style={styles.memberTitle}>Member▼</Text>
+        <Text style={styles.memberTitle}>Member</Text>
       </View>
+      {/* Member */}
 
-      
-      <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/1.jpg" }} style={styles.image} />
-      </View>
-      
-      <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/men/2.jpg" }} style={styles.image} />
-      </View>
-      
-      <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/3.jpg" }} style={styles.image} />
-      </View>
-
-            <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/3.jpg" }} style={styles.image} />
-      </View>
-
-            <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/3.jpg" }} style={styles.image} />
-      </View>
-
-            <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/3.jpg" }} style={styles.image} />
-      </View>
-
-            <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/3.jpg" }} style={styles.image} />
-      </View>
-
-            <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/3.jpg" }} style={styles.image} />
-      </View>
-
-            <View style={styles.member}>
-        <Image source={{ uri: "https://randomuser.me/api/portraits/women/3.jpg" }} style={styles.image} />
-      </View>
+      {/* Images */}
+      <FlatList
+        data={images}
+        numColumns={3}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => (
+          <Image source={{ uri: item }} style={styles.image} />
+        )}
+      />  
+      {/* Images */}
     </View>
   );
 };
+
+
+const images = [
+  "https://randomuser.me/api/portraits/women/1.jpg",
+  "https://randomuser.me/api/portraits/men/2.jpg",
+  "https://randomuser.me/api/portraits/women/3.jpg",
+  "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg",
+  "https://images.pexels.com/photos/1933873/pexels-photo-1933873.jpeg",
+  "https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg",
+  "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg",
+  "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg",
+  "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg",
+];
 
 const styles = StyleSheet.create({
   container: {
@@ -83,12 +95,22 @@ const styles = StyleSheet.create({
   description: {
     textAlign: "left",
     marginBottom: 10,
-
   },
-  line: {
-    height: 1,
-    backgroundColor: "#ddd",
-    marginVertical: 20,
+
+  statsContainer: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+  },
+  statBox: {
+    alignItems: "center",
+  },
+  statNumber: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },  
+  statLabel: {
+    fontSize: 14,
+    color: "gray",
   },
   memberHeader: {
     marginBottom: 15,
@@ -99,23 +121,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 20,
   },
-  memberTitle: {
+    memberTitle: {
     fontWeight: "bold",
     textAlign: "center",
     alignItems: "center",
   },
-  member: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingVertical: 10,
-  },
   image: {
-    width: 100,
-    height: 100,
-    flexDirection: "row",
-    alignItems: "flex-start",
-    flexWrap: "wrap",
-    marginRight: 10,
+    width: 200,
+    height: 200,
+    margin: 2,
   },
 });
 
